@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { etfRows, etfTableFooterEn } from '../data/etfs';
+---
+
+<BaseLayout
+  title="Irish UCITS ETFs for Non-US Investors | Wei-Lin Cheng"
+  description="A concise English overview of Irish-domiciled UCITS ETFs for investors in Taiwan, Singapore, and Hong Kong: 15% vs 30% dividend withholding, the US estate-tax threshold, and IBKR listing checks."
+  lang="en"
+  path="/en"
+>
+  <article class="max-w-3xl">
+    <p class="text-sm font-medium text-forest">English highlights</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+      Irish-Domiciled UCITS ETFs for Non-US Investors (Taiwan, Singapore, Hong
+      Kong)
+    </h1>
+    <p class="mt-5 leading-8 text-muted">
+      I am Wei-Lin Cheng (<a
+        class="text-navy underline underline-offset-4"
+        href="https://x.com/weilincheng"
+        rel="noopener noreferrer"
+        target="_blank">@weilincheng</a
+      >), a Taiwan-based long-term index investor. These notes cover practical
+      differences between US-listed ETFs and Irish-domiciled UCITS ETFs for
+      non-US investors.
+    </p>
+  </article>
+
+  <section class="mt-10 max-w-3xl space-y-4 leading-8 text-muted">
+    <p>
+      For many non-US investors, US-listed equity ETFs withhold
+      <span class="num text-ink">30%</span> of US dividends. Irish UCITS funds
+      can often access the US–Ireland treaty rate of
+      <span class="num text-ink">15%</span> on US equity dividends, which reduces
+      the long-run tax drag if those dividends would otherwise be withheld at the
+      higher rate.
+    </p>
+    <p>
+      US-situs assets can also create a US estate-tax issue for non-resident
+      aliens above a <span class="num text-ink">US$60,000</span> threshold.
+      Irish-domiciled funds are commonly used to avoid holding those US-situs ETF
+      shares directly.
+    </p>
+    <p>
+      Accumulating share classes reinvest income inside the fund, which keeps
+      the cash-flow process simpler for investors who do not need regular
+      distributions.
+    </p>
+    <p>
+      On IBKR, the same ticker can trade on more than one European exchange and
+      in more than one currency. Confirm the exchange and that you are buying
+      the USD listing before sending the order.
+    </p>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-xl font-semibold">Verified comparison table</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-7 text-muted">
+      Only the six rows below are listed. Missing ISIN or TER values are left
+      blank on purpose.
+    </p>
+    <div class="mt-5 overflow-x-auto rounded-xl border border-line bg-white">
+      <table class="min-w-[720px] w-full text-left text-sm">
+        <thead class="bg-paper-2 text-muted">
+          <tr>
+            <th class="px-4 py-3 font-medium">US ETF</th>
+            <th class="px-4 py-3 font-medium">Irish UCITS</th>
+            <th class="px-4 py-3 font-medium">Listing</th>
+            <th class="px-4 py-3 font-medium">ISIN / TER</th>
+            <th class="px-4 py-3 font-medium">Why it is compared</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            etfRows.map((row) => (
+              <tr class="border-t border-line align-top">
+                <td class="px-4 py-3">
+                  <span class="num font-medium text-ink">{row.usTicker}</span>
+                  <span class="mt-1 block text-muted">{row.usNameEn}</span>
+                </td>
+                <td class="num px-4 py-3 font-medium">{row.irishTickers}</td>
+                <td class="px-4 py-3 text-muted">{row.listingEn}</td>
+                <td class="px-4 py-3 text-muted">
+                  {row.isin ? <span class="num block">{row.isin}</span> : '—'}
+                  {row.ter ? <span class="num mt-1 block">TER {row.ter}</span> : null}
+                </td>
+                <td class="px-4 py-3 leading-6 text-muted">{row.noteEn}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 max-w-3xl text-sm leading-7 text-muted">{etfTableFooterEn}</p>
+  </section>
+
+  <section class="mt-10 flex flex-col gap-3 sm:flex-row">
+    <a
+      href="https://x.com/weilincheng"
+      class="inline-flex items-center justify-center rounded-md bg-navy px-5 py-3 text-sm font-medium text-white hover:bg-navy-soft"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Follow @weilincheng on X
+    </a>
+    <a
+      href="/tools"
+      class="inline-flex items-center justify-center rounded-md border border-navy px-5 py-3 text-sm font-medium text-navy"
+    >
+      Open the Chinese tools page
+    </a>
+  </section>
+
+  <aside class="mt-10 rounded-xl border border-navy/15 bg-banner px-5 py-4 text-sm leading-7 text-muted">
+    These pages are personal research notes. They are not investment, legal, or
+    tax advice. Confirm current fund documents, broker screens, and official tax
+    rules before acting.
+  </aside>
+</BaseLayout>

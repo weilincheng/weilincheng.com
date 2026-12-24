@@ -1,0 +1,547 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { etfRows, etfTableFooterZh } from '../data/etfs';
+import { ibkrListings } from '../data/ibkr';
+
+const filters = [
+  { id: 'all', label: '全部' },
+  { id: 'equity', label: '股票' },
+  { id: 'bond', label: '債券' },
+  { id: 'cash', label: '短債現金' },
+];
+---
+
+<BaseLayout
+  title="對照與試算工具｜Wei-Lin Cheng"
+  description="美股與愛爾蘭 UCITS ETF 對照表、30% vs 15% 股息預扣稅複利試算，以及 IBKR 下單幣別查表。"
+  path="/tools"
+>
+  <section class="max-w-3xl">
+    <p class="text-sm font-medium text-forest">Tools</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">對照與試算工具</h1>
+    <p class="mt-4 leading-8 text-muted">
+      三個可在手機上直接使用的工具。對照表只列出已核對的 6
+      組資料；試算器只做數學示意，不是報酬保證或稅務建議。
+    </p>
+    <nav class="mt-5 flex flex-wrap gap-3 text-sm" aria-label="工具段落">
+      <a class="text-navy underline underline-offset-4" href="#compare">ETF 對照表</a>
+      <a class="text-navy underline underline-offset-4" href="#calculator">稅負試算器</a>
+      <a class="text-navy underline underline-offset-4" href="#ibkr">IBKR 幣別查表</a>
+    </nav>
+  </section>
+
+  <section id="compare" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-semibold">美股 vs 愛爾蘭 UCITS ETF 互動對照表</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-muted">
+      可用分類或關鍵字篩選。未提供的 ISIN 或 TER 會留白，不補未核對數字。
+    </p>
+
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="資產分類">
+        {
+          filters.map((filter) => (
+            <button
+              type="button"
+              class="filter-btn rounded-full border border-line bg-white px-3 py-1.5 text-sm text-muted"
+              data-filter={filter.id}
+              aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+      <label class="block w-full sm:max-w-xs">
+        <span class="sr-only">關鍵字搜尋</span>
+        <input
+          id="etf-search"
+          type="search"
+          placeholder="搜尋代碼、名稱或 ISIN"
+          class="w-full rounded-md border border-line bg-white px-3 py-2 text-sm"
+        />
+      </label>
+    </div>
+
+    <p id="etf-empty" class="mt-4 hidden text-sm text-muted">沒有符合的列。</p>
+
+    <div class="mt-5 hidden overflow-x-auto rounded-xl border border-line bg-white md:block">
+      <table class="w-full min-w-[760px] text-left text-sm">
+        <thead class="bg-paper-2 text-muted">
+          <tr>
+            <th class="px-4 py-3 font-medium">美股 ETF</th>
+            <th class="px-4 py-3 font-medium">愛爾蘭 UCITS</th>
+            <th class="px-4 py-3 font-medium">掛牌</th>
+            <th class="px-4 py-3 font-medium">ISIN / TER</th>
+            <th class="px-4 py-3 font-medium">對照重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            etfRows.map((row) => (
+              <tr
+                class="etf-row border-t border-line align-top"
+                data-category={row.category}
+                data-keywords={row.keywords}
+              >
+                <td class="px-4 py-3">
+                  <span class="num font-medium">{row.usTicker}</span>
+                  <span class="mt-1 block text-muted">{row.usNameZh}</span>
+                </td>
+                <td class="num px-4 py-3 font-medium">{row.irishTickers}</td>
+                <td class="px-4 py-3 text-muted">{row.listing}</td>
+                <td class="px-4 py-3 text-muted">
+                  {row.isin ? <span class="num block">{row.isin}</span> : '—'}
+                  {row.ter ? <span class="num mt-1 block">TER {row.ter}</span> : null}
+                </td>
+                <td class="px-4 py-3 leading-6 text-muted">{row.noteZh}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5 grid gap-3 md:hidden">
+      {
+        etfRows.map((row) => (
+          <article
+            class="etf-row rounded-xl border border-line bg-white p-4"
+            data-category={row.category}
+            data-keywords={row.keywords}
+          >
+            <p class="text-sm text-muted">{row.usNameZh}</p>
+            <h3 class="mt-1 text-lg font-semibold">
+              <span class="num">{row.usTicker}</span>
+              <span class="mx-2 text-muted">→</span>
+              <span class="num text-navy">{row.irishTickers}</span>
+            </h3>
+            <p class="mt-2 text-sm text-muted">{row.listing}</p>
+            <p class="mt-2 text-sm text-muted">
+              {row.isin ? <span class="num">{row.isin}</span> : 'ISIN 未列'}
+              {row.ter ? <span class="num"> · TER {row.ter}</span> : null}
+            </p>
+            <p class="mt-3 text-sm leading-6 text-ink">{row.noteZh}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-4 max-w-3xl text-sm leading-7 text-muted">{etfTableFooterZh}</p>
+  </section>
+
+  <section id="calculator" class="mt-16 scroll-mt-6">
+    <h2 class="text-2xl font-semibold">股息預扣稅（30% vs 15%）長期複利試算器</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-muted">
+      假設輸入的預期年化總報酬尚未扣除股息預扣稅。每年稅負拖累分別為「股息殖利率 ×
+      30%」與「股息殖利率 × 15%」，再從總報酬中扣除後，以月複利、月底投入定期定額來推估。
+    </p>
+
+    <form id="calc-form" class="mt-6 grid gap-5 rounded-xl border border-line bg-white p-4 sm:p-6">
+      <div class="grid gap-5 md:grid-cols-2">
+        <label class="block">
+          <span class="flex items-center justify-between text-sm">
+            初始本金（USD）
+            <span class="num text-navy" id="principal-readout">50,000</span>
+          </span>
+          <input
+            id="principal"
+            name="principal"
+            type="range"
+            min="0"
+            max="500000"
+            step="1000"
+            value="50000"
+            class="mt-2 w-full"
+          />
+          <input
+            id="principal-number"
+            type="number"
+            min="0"
+            step="1000"
+            value="50000"
+            class="mt-2 w-full rounded-md border border-line px-3 py-2 text-sm num"
+          />
+        </label>
+
+        <label class="block">
+          <span class="flex items-center justify-between text-sm">
+            每月定期定額（USD）
+            <span class="num text-navy" id="monthly-readout">1,000</span>
+          </span>
+          <input
+            id="monthly"
+            name="monthly"
+            type="range"
+            min="0"
+            max="10000"
+            step="100"
+            value="1000"
+            class="mt-2 w-full"
+          />
+          <input
+            id="monthly-number"
+            type="number"
+            min="0"
+            step="100"
+            value="1000"
+            class="mt-2 w-full rounded-md border border-line px-3 py-2 text-sm num"
+          />
+        </label>
+
+        <label class="block">
+          <span class="flex items-center justify-between text-sm">
+            預期年化總報酬率（%）
+            <span class="num text-navy" id="return-readout">7.0</span>
+          </span>
+          <input
+            id="annual-return"
+            name="annual-return"
+            type="range"
+            min="0"
+            max="15"
+            step="0.1"
+            value="7.0"
+            class="mt-2 w-full"
+          />
+          <input
+            id="return-number"
+            type="number"
+            min="0"
+            max="15"
+            step="0.1"
+            value="7.0"
+            class="mt-2 w-full rounded-md border border-line px-3 py-2 text-sm num"
+          />
+        </label>
+
+        <label class="block">
+          <span class="flex items-center justify-between text-sm">
+            股息殖利率（%）
+            <span class="num text-navy" id="yield-readout">1.8</span>
+          </span>
+          <input
+            id="div-yield"
+            name="div-yield"
+            type="range"
+            min="0"
+            max="8"
+            step="0.1"
+            value="1.8"
+            class="mt-2 w-full"
+          />
+          <input
+            id="yield-number"
+            type="number"
+            min="0"
+            max="8"
+            step="0.1"
+            value="1.8"
+            class="mt-2 w-full rounded-md border border-line px-3 py-2 text-sm num"
+          />
+        </label>
+
+        <label class="block md:col-span-2">
+          <span class="flex items-center justify-between text-sm">
+            投資年數
+            <span class="num text-navy" id="years-readout">20</span>
+          </span>
+          <input
+            id="years"
+            name="years"
+            type="range"
+            min="1"
+            max="40"
+            step="1"
+            value="20"
+            class="mt-2 w-full"
+          />
+          <input
+            id="years-number"
+            type="number"
+            min="1"
+            max="40"
+            step="1"
+            value="20"
+            class="mt-2 w-full rounded-md border border-line px-3 py-2 text-sm num"
+          />
+        </label>
+      </div>
+    </form>
+
+    <div
+      id="estate-banner"
+      class="mt-5 rounded-xl border border-navy/20 bg-banner px-4 py-3 text-sm leading-7 text-navy"
+      hidden
+    >
+      初始本金或推估期末資產已超過
+      <span class="num">60,000</span> 美元。對非美籍投資人而言，美股 ETF
+      可能碰到美國遺產稅門檻；愛爾蘭註冊 ETF 常用來避開這道門檻。這只是提醒，不是稅務意見。
+    </div>
+
+    <dl class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-xl border border-line bg-white p-4">
+        <dt class="text-sm text-muted">30% 情境稅負拖累</dt>
+        <dd class="num mt-2 text-xl font-semibold" id="drag-us">—</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-white p-4">
+        <dt class="text-sm text-muted">15% 情境稅負拖累</dt>
+        <dd class="num mt-2 text-xl font-semibold" id="drag-ie">—</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-white p-4">
+        <dt class="text-sm text-muted">30% 期末資產</dt>
+        <dd class="num mt-2 text-xl font-semibold" id="ending-us">—</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-white p-4">
+        <dt class="text-sm text-muted">15% 期末資產</dt>
+        <dd class="num mt-2 text-xl font-semibold text-forest" id="ending-ie">—</dd>
+      </div>
+    </dl>
+
+    <div class="mt-3 rounded-xl border border-line bg-white p-4">
+      <p class="text-sm text-muted">累積稅負差額（15% 期末 − 30% 期末）</p>
+      <p class="num mt-2 text-2xl font-semibold text-navy" id="tax-savings">—</p>
+      <p class="mt-2 text-sm text-muted">
+        累積投入本金 <span class="num" id="contributed">—</span>
+      </p>
+    </div>
+
+    <figure class="mt-5 rounded-xl border border-line bg-white p-4">
+      <figcaption class="text-sm font-medium text-ink">兩條成長曲線比較</figcaption>
+      <svg
+        id="growth-chart"
+        class="mt-3 block h-auto w-full"
+        viewBox="0 0 640 300"
+        role="img"
+        aria-label="30% 與 15% 股息預扣稅情境的資產成長曲線"
+      ></svg>
+      <div class="mt-2 flex flex-wrap gap-4 text-xs text-muted">
+        <span><span class="mr-1 inline-block h-2 w-4 bg-navy"></span>15% 預扣</span>
+        <span><span class="mr-1 inline-block h-2 w-4 bg-slate-400"></span>30% 預扣</span>
+      </div>
+    </figure>
+
+    <p class="mt-4 max-w-3xl text-sm leading-7 text-muted">
+      這是數學示意，用來比較兩種預扣稅率對長期複利的影響，不是報酬保證，也不構成稅務建議。實際殖利率、報酬與稅負會隨時間變動。
+    </p>
+  </section>
+
+  <section id="ibkr" class="mt-16 scroll-mt-6">
+    <h2 class="text-2xl font-semibold">IBKR 下單幣別避坑查表</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-muted">
+      同一個愛爾蘭 ETF 代碼，可能在不同歐洲交易所用不同幣別交易。下單前請核對交易所與交易幣別。
+    </p>
+
+    <div class="mt-5 grid gap-3">
+      {
+        ibkrListings.map((row) => (
+          <article class="rounded-xl border border-line bg-white p-4 sm:p-5">
+            <h3 class="num text-lg font-semibold text-navy">{row.ticker}</h3>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <p class="text-sm leading-6">
+                <span class="block text-muted">美元版本</span>
+                {row.usdVenue}（<span class="num">{row.usdCurrency}</span>）
+              </p>
+              <p class="text-sm leading-6">
+                <span class="block text-muted">其他常見掛牌</span>
+                {row.otherVenue}（<span class="num">{row.otherCurrency}</span>）
+              </p>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-muted">{row.noteZh}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="mt-5 rounded-xl border border-navy/15 bg-banner px-4 py-3 text-sm leading-7 text-muted">
+      若融資帳戶裡只有美元，卻買進歐元或瑞郎掛牌，IBKR
+      可能先借入該外幣並開始計息。下單前請確認交易所與交易幣別，優先選擇美元版本。
+    </aside>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    formatPct,
+    formatUsd,
+    runCalculator,
+    type CalculatorInputs,
+  } from '../lib/calculator';
+
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const searchInput = document.querySelector<HTMLInputElement>('#etf-search');
+  const rows = document.querySelectorAll<HTMLElement>('.etf-row');
+  const emptyState = document.querySelector<HTMLElement>('#etf-empty');
+  let activeFilter = 'all';
+
+  function applyFilter() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+
+    rows.forEach((row) => {
+      const category = row.dataset.category ?? '';
+      const keywords = (row.dataset.keywords ?? '').toLowerCase();
+      const matchFilter = activeFilter === 'all' || category === activeFilter;
+      const matchQuery = query.length === 0 || keywords.includes(query);
+      const show = matchFilter && matchQuery;
+      row.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+
+    emptyState?.classList.toggle('hidden', visible > 0);
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter ?? 'all';
+      filterButtons.forEach((item) => {
+        const pressed = item === button;
+        item.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        item.classList.toggle('bg-navy', pressed);
+        item.classList.toggle('text-white', pressed);
+        item.classList.toggle('border-navy', pressed);
+        item.classList.toggle('bg-white', !pressed);
+        item.classList.toggle('text-muted', !pressed);
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilter);
+
+  const principal = document.querySelector<HTMLInputElement>('#principal');
+  const monthly = document.querySelector<HTMLInputElement>('#monthly');
+  const annualReturn = document.querySelector<HTMLInputElement>('#annual-return');
+  const divYield = document.querySelector<HTMLInputElement>('#div-yield');
+  const years = document.querySelector<HTMLInputElement>('#years');
+  const principalNumber = document.querySelector<HTMLInputElement>('#principal-number');
+  const monthlyNumber = document.querySelector<HTMLInputElement>('#monthly-number');
+  const returnNumber = document.querySelector<HTMLInputElement>('#return-number');
+  const yieldNumber = document.querySelector<HTMLInputElement>('#yield-number');
+  const yearsNumber = document.querySelector<HTMLInputElement>('#years-number');
+
+  function readInputs(): CalculatorInputs {
+    return {
+      principal: Number(principalNumber?.value ?? principal?.value ?? 0),
+      monthly: Number(monthlyNumber?.value ?? monthly?.value ?? 0),
+      annualReturnPct: Number(returnNumber?.value ?? annualReturn?.value ?? 0),
+      yieldPct: Number(yieldNumber?.value ?? divYield?.value ?? 0),
+      years: Number(yearsNumber?.value ?? years?.value ?? 1),
+    };
+  }
+
+  function syncPair(
+    range: HTMLInputElement | null,
+    number: HTMLInputElement | null,
+    source: 'range' | 'number',
+  ) {
+    if (!range || !number) return;
+    if (source === 'range') number.value = range.value;
+    else range.value = number.value;
+  }
+
+  function drawChart(series: { year: number; us: number; ie: number }[]) {
+    const svg = document.querySelector<SVGSVGElement>('#growth-chart');
+    if (!svg || series.length === 0) return;
+
+    const width = 640;
+    const height = 300;
+    const pad = { top: 24, right: 20, bottom: 42, left: 86 };
+    const innerW = width - pad.left - pad.right;
+    const innerH = height - pad.top - pad.bottom;
+    const maxY = Math.max(...series.map((point) => Math.max(point.us, point.ie)), 1);
+    const maxX = Math.max(series[series.length - 1]?.year ?? 1, 1);
+
+    const x = (year: number) => pad.left + (year / maxX) * innerW;
+    const y = (value: number) => pad.top + innerH - (value / maxY) * innerH;
+
+    const toPath = (key: 'us' | 'ie') =>
+      series
+        .map((point, index) => `${index === 0 ? 'M' : 'L'} ${x(point.year)} ${y(point[key])}`)
+        .join(' ');
+
+    const areaPath = [
+      ...series.map((point, index) => `${index === 0 ? 'M' : 'L'} ${x(point.year)} ${y(point.ie)}`),
+      ...[...series].reverse().map((point) => `L ${x(point.year)} ${y(point.us)}`),
+      'Z',
+    ].join(' ');
+
+    const yTicks = [0, 0.5, 1].map((ratio) => maxY * ratio);
+    const xTicks = [0, Math.round(maxX / 2), maxX];
+    const compact = (value: number) =>
+      value >= 1_000_000
+        ? `${(value / 1_000_000).toFixed(1)}M`
+        : Math.round(value).toLocaleString('en-US');
+
+    svg.innerHTML = `
+      <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>
+      ${yTicks
+        .map((tick) => {
+          const yy = y(tick);
+          return `<line x1="${pad.left}" y1="${yy}" x2="${width - pad.right}" y2="${yy}" stroke="#e7e4dc" />
+            <text x="${pad.left - 10}" y="${yy + 6}" text-anchor="end" font-size="18" fill="#64748b">${compact(tick)}</text>`;
+        })
+        .join('')}
+      ${xTicks
+        .map((tick) => {
+          return `<text x="${x(tick)}" y="${height - 14}" text-anchor="middle" font-size="18" fill="#64748b">${tick}</text>`;
+        })
+        .join('')}
+      <path d="${areaPath}" fill="#1b365d" fill-opacity="0.12"></path>
+      <path d="${toPath('us')}" fill="none" stroke="#94a3b8" stroke-width="3"></path>
+      <path d="${toPath('ie')}" fill="none" stroke="#1b365d" stroke-width="3"></path>
+    `;
+  }
+
+  function updateCalculator() {
+    const result = runCalculator(readInputs());
+    const setText = (id: string, value: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    setText('principal-readout', Number(principalNumber?.value ?? 0).toLocaleString('en-US'));
+    setText('monthly-readout', Number(monthlyNumber?.value ?? 0).toLocaleString('en-US'));
+    setText('return-readout', Number(returnNumber?.value ?? 0).toFixed(1));
+    setText('yield-readout', Number(yieldNumber?.value ?? 0).toFixed(1));
+    setText('years-readout', String(Math.round(Number(yearsNumber?.value ?? 1))));
+    setText('drag-us', formatPct(result.dragUs));
+    setText('drag-ie', formatPct(result.dragIe));
+    setText('ending-us', formatUsd(result.endingUs));
+    setText('ending-ie', formatUsd(result.endingIe));
+    setText('tax-savings', formatUsd(result.taxSavings));
+    setText('contributed', formatUsd(result.contributed));
+
+    const banner = document.getElementById('estate-banner');
+    if (banner) banner.hidden = !result.showEstateBanner;
+
+    drawChart(result.series);
+  }
+
+  const pairs: Array<[HTMLInputElement | null, HTMLInputElement | null]> = [
+    [principal, principalNumber],
+    [monthly, monthlyNumber],
+    [annualReturn, returnNumber],
+    [divYield, yieldNumber],
+    [years, yearsNumber],
+  ];
+
+  pairs.forEach(([range, number]) => {
+    range?.addEventListener('input', () => {
+      syncPair(range, number, 'range');
+      updateCalculator();
+    });
+    number?.addEventListener('input', () => {
+      syncPair(range, number, 'number');
+      updateCalculator();
+    });
+  });
+
+  filterButtons.forEach((button) => {
+    if (button.dataset.filter === 'all') {
+      button.classList.add('bg-navy', 'text-white', 'border-navy');
+      button.classList.remove('bg-white', 'text-muted');
+    }
+  });
+
+  updateCalculator();
+</script>

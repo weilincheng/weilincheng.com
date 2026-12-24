@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="關於與免責聲明｜Wei-Lin Cheng"
+  description="Wei-Lin Cheng（@weilincheng）是台灣的長期指數投資人。本站為個人研究與理財筆記，不構成投資、法律或稅務建議。"
+  path="/about"
+>
+  <article class="max-w-3xl">
+    <p class="text-sm font-medium text-forest">About</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">關於與免責聲明</h1>
+
+    <section class="mt-8 space-y-4 text-base leading-8 text-muted">
+      <p>
+        我是 Wei-Lin Cheng（<a
+          class="text-navy underline underline-offset-4"
+          href="https://x.com/weilincheng"
+          rel="noopener noreferrer"
+          target="_blank">@weilincheng</a
+        >），住在台灣，以長期指數投資為主。這個網站整理愛爾蘭註冊 UCITS ETF
+        與稅務、全球配置，以及上班族實務理財的筆記，方便自己查、也方便同樣在做長期配置的人對照。
+      </p>
+      <p>
+        公開寫作時，我只記錄能核對的資料與可重算的試算過程。沒有把握的數字、稅率、ISIN、費用率或連結，不會寫進對照表。
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold text-ink">寫作原則</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 leading-7 text-muted">
+        <li>只談長期指數投資與實務理財。</li>
+        <li>不碰幣圈、迷因股與短線交易。</li>
+        <li>對照表只放已核對的代碼與欄位；缺資料就留白，不補猜。</li>
+        <li>試算器是數學示意，用來理解稅負拖累，不是報酬保證。</li>
+      </ul>
+    </section>
+
+    <section class="mt-10 rounded-xl border border-line bg-white p-5">
+      <h2 class="text-xl font-semibold text-ink">聯絡</h2>
+      <p class="mt-3 leading-7 text-muted">
+        更新與討論以 X 為主：
+        <a
+          class="text-navy underline underline-offset-4"
+          href="https://x.com/weilincheng"
+          rel="noopener noreferrer"
+          target="_blank">https://x.com/weilincheng</a
+        >
+      </p>
+    </section>
+
+    <section class="mt-10 rounded-xl border border-navy/15 bg-banner px-5 py-4">
+      <h2 class="text-lg font-semibold text-navy">免責聲明</h2>
+      <p class="mt-2 text-sm leading-7 text-muted">
+        本站內容為個人研究與理財筆記，不構成投資、法律或稅務建議。投資一定有風險，實際稅負、帳戶規定與商品文件，請以主管機關、券商與基金公開說明書為準。
+      </p>
+    </section>
+  </article>
+</BaseLayout>
