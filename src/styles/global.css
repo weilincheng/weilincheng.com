@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC",
+    "WenQuanYi Micro Hei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --color-paper: #f6f5f1;
+  --color-paper-2: #eeece6;
+  --color-ink: #1e293b;
+  --color-muted: #475569;
+  --color-line: #d9d6ce;
+  --color-navy: #1b365d;
+  --color-navy-soft: #2a4a73;
+  --color-forest: #1f4d3a;
+  --color-forest-soft: #e7f0eb;
+  --color-banner: #f3efe4;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+.tabular-nums,
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.num {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+.prose-note {
+  line-height: 1.8;
+}
+
+.prose-note h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.prose-note p,
+.prose-note ul,
+.prose-note ol {
+  margin-bottom: 1rem;
+}
+
+.prose-note ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-note a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

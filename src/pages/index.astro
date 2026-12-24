@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const topics = [
+  {
+    title: '愛爾蘭 UCITS ETF 與稅務優化',
+    body: '對照 15% 與 30% 股息預扣稅、美國遺產稅 6 萬美元門檻，以及在 IBKR 買賣愛爾蘭 ETF 的實務細節。',
+    href: '/tools',
+  },
+  {
+    title: '全球指數與資產配置',
+    body: '整理 0050 / VT 與愛爾蘭 UCITS ETF 的角色差異，方便長期投資人用同一套框架比較工具。',
+    href: '/tools',
+  },
+  {
+    title: '年輕上班族實務理財',
+    body: '先拉高本業收入，再把剩餘資金放到可長期持有的指數工具，讓複利有時間發揮。',
+    href: '/notes',
+  },
+];
+---
+
+<BaseLayout
+  title="Wei-Lin Cheng｜愛爾蘭 UCITS ETF 與稅務實戰筆記"
+  description="給台灣長期指數投資人的愛爾蘭 UCITS ETF 與稅務實戰筆記。對照美股與愛爾蘭 ETF、股息預扣稅試算，以及 IBKR 下單幣別提醒。"
+  path="/"
+>
+  <section class="max-w-3xl">
+    <p class="text-sm font-medium tracking-wide text-forest">長期指數投資筆記</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      Wei-Lin Cheng
+      <span class="mt-2 block text-xl font-medium text-navy sm:text-2xl"
+        >@weilincheng</span
+      >
+    </h1>
+    <p class="mt-5 text-lg leading-8 text-muted">
+      給台灣長期指數投資人的愛爾蘭 UCITS ETF 與稅務實戰筆記
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a
+        href="/tools"
+        class="inline-flex items-center justify-center rounded-md bg-navy px-5 py-3 text-sm font-medium text-white hover:bg-navy-soft"
+      >
+        開啟對照與試算工具
+      </a>
+      <a
+        href="https://x.com/weilincheng"
+        class="inline-flex items-center justify-center rounded-md border border-navy px-5 py-3 text-sm font-medium text-navy hover:bg-white"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        追蹤 X @weilincheng
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-xl font-semibold text-ink">三個核心主題</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {
+        topics.map((topic) => (
+          <a
+            href={topic.href}
+            class="rounded-xl border border-line bg-white p-5 shadow-sm transition hover:border-navy/40"
+          >
+            <h3 class="text-base font-semibold text-navy">{topic.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-muted">{topic.body}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-14 grid gap-4 md:grid-cols-2">
+    <a
+      href="/tools"
+      class="rounded-xl border border-line bg-white p-5 hover:border-navy/40"
+    >
+      <p class="text-sm font-medium text-forest">工具</p>
+      <h2 class="mt-2 text-lg font-semibold">對照表、稅負試算、IBKR 查表</h2>
+      <p class="mt-2 text-sm leading-7 text-muted">
+        用已核對的 6 組 ETF 對照、30% vs 15% 複利試算，以及下單幣別提醒。
+      </p>
+    </a>
+    <a
+      href="/en"
+      class="rounded-xl border border-line bg-white p-5 hover:border-navy/40"
+    >
+      <p class="text-sm font-medium text-forest">English</p>
+      <h2 class="mt-2 text-lg font-semibold">English highlights</h2>
+      <p class="mt-2 text-sm leading-7 text-muted">
+        Irish-domiciled UCITS ETFs for non-US investors in Taiwan, Singapore, and
+        Hong Kong.
+      </p>
+    </a>
+  </section>
+
+  <aside
+    class="mt-14 rounded-xl border border-forest/20 bg-forest-soft px-5 py-4 text-sm leading-7 text-forest"
+  >
+    只談長期指數投資與實務理財，不碰幣圈、迷因股與短線交易。
+  </aside>
+</BaseLayout>
